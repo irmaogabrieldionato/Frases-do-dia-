@@ -1397,3 +1397,9 @@ Cada melhoria exige código, compilação GitHub Actions aprovada, checagem de r
 - [Job 140808604707](https://github.com/irmaogabrieldionato/Frases-do-dia-/actions/runs/46090047705/job/140808604707) falhou em setup-android: `sdkmanager tools`, `Warning: Failed to find package 'tools'`, exit 1. O teste foi pulado.
 - [8aeb334](https://github.com/irmaogabrieldionato/Frases-do-dia-/commit/8aeb334810f05714b0558031181ff7c12e3ba39a) configura explicitamente `packages: platform-tools` para evitar o pacote legado. Resultado ainda pendente; não declarar teste Android aprovado.
 - Mantidos 5/24 incrementos e 0/15 concorrentes. Próximo: verificar novo run push, corrigir falhas e validar importação v1/v2 e encerramento real. Sem alteração na main.
+
+
+## Atualização — 28/11/2026 — recuperação validada em emulador API 35
+- No SHA [17910dd](https://github.com/irmaogabrieldionato/Frases-do-dia-/commit/17910dd51e59417dcea6b24aa51e6999ba1b6d87), o teste instrumentado `RestoreStartupTest` passou no [job do emulador Android API 35](https://github.com/irmaogabrieldionato/Frases-do-dia-/actions/runs/46100092829/job/140840333737). O teste prepara um journal persistido e a primeira escrita intermediária, verifica a recuperação de tarefas e histórico ao abrir o app, confirma a limpeza do journal e verifica que uma segunda abertura não duplica o histórico.
+- [Relatório instrumentado](https://github.com/irmaogabrieldionato/Frases-do-dia-/actions/runs/46100092829/artifacts/15244794894) e [APK debug do mesmo SHA](https://github.com/irmaogabrieldionato/Frases-do-dia-/actions/runs/46100092881/artifacts/15244563412). Não se trata de validação em aparelho físico nem de assinatura de release.
+- Pendências distintas: exercitar importação v1/v2 pelo seletor de arquivos e encerrar o processo entre as duas gravações reais, em emulador e com dados fictícios. Sem mudança na ordem ou nas contagens: 5/24 incrementos, 0/15 concorrentes concluídos; Microsoft To Do em foco.
