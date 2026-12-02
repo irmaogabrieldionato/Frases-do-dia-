@@ -46,3 +46,27 @@ Licença: MIT, consulte `LICENSE` na raiz da branch.
 Os botões **Exportar backup** e **Restaurar backup** ficam acima do calendário. O sistema Android permite escolher o destino e abrir um JSON, sem permissão ampla de arquivos ou acesso ao Google Agenda. O backup inclui todas as tarefas, cores, recorrências e históricos por data; a restauração exige confirmação antes de substituir as tarefas existentes. Arquivos incompatíveis ou maiores que 5 MiB são rejeitados. Guarde o arquivo em local seguro: o JSON não é criptografado. O idioma da interface e outras preferências não fazem parte do backup.
 
 **Validação pendente em aparelho:** exportar, importar, cancelar e simular arquivos inválidos. A compilação CI verifica sintaxe e empacotamento, não substitui testes instrumentados.
+
+
+## Ordem de execução do autor — 02/12/2026
+
+Especificação obrigatória de evolução, não declaração de funcionalidades já implementadas. Trabalhar exclusivamente na branch checklist-orbis; nunca main. Preservar dados, backups, histórico, 15 idiomas, agenda própria offline e progresso 0–100%. Consultar pesquisas/progresso-15-concorrentes.md e pesquisas/concorrentes-checklist-orbis-2026-11-15.md e conferir HEAD/CI antes de alterar código.
+
+### Quatro funções por tarefa, em ordem de implementação
+
+1. **Eisenhower:** urgente/importante (fazer), importante/não urgente (planejar), urgente/não importante (delegar), nem urgente nem importante (reavaliar). Classificação independente das cores; filtros e integração com tarefas; nunca excluir automaticamente.
+2. **Pomodoro:** ciclos de foco e pausas configuráveis, vínculo à tarefa e ocorrência, pausa/retomada, histórico por data, persistência e notificações offline. Testar recuperação após encerramento do processo.
+3. **Modo Execução:** botão Executar dentro de cada tarefa. Configurar listas de aplicativos bloqueados por prioridade verde, azul, amarelo, laranja e vermelho, selecionadas pelo usuário; bloqueio cumulativo opcional. Ativar somente mediante consentimento local. Manter bloqueio até Concluído, independentemente do término do Pomodoro; desbloqueio emergencial explícito sem registrar conclusão falsa. Respeitar permissões Android, políticas de distribuição, revogação e desinstalação; nunca bloquear serviços essenciais. Não copiar código, marca ou interface do StayFree. Registrar estado e recuperação de modo seguro; não prometer bloqueio inviolável.
+4. **Tarefa Compartilhada:** enviar tarefa a outro usuário ou vários usuários cadastrados por nome/e-mail; aceitar/recusar convite; acompanhar progresso individual e coletivo, conclusão e histórico por data. Suportar delegação, colaboração e execução individual compartilhada, permissões de edição/visualização/conclusão, comentários, anexos e notificações. Pomodoro e bloqueio permanecem locais e individuais, sem imposição remota. Projetar sincronização offline com fila, idempotência, resolução de conflitos e autorização por participante; tarefas pessoais permanecem offline. Supabase é opção técnica sujeita à autorização específica antes de integrar serviço externo.
+
+### Configurações universais de todas as tarefas
+
+- Prioridades: verde (1), azul (2), amarelo (3), laranja (4), vermelho (5). Preservar valores existentes.
+- Recorrência: anual, mensal, semanal, diária, única e personalizada (intervalo e unidade, dias selecionados quando aplicável).
+- Limite: execução única, até N conclusões efetivas, até data definida ou sempre. Frequência única implica execução única. Não confundir quantidade de conclusões com quantidade de ocorrências agendadas; preservar semântica de séries antigas na migração. Ocorrências perdidas não contam como concluídas.
+- Critério: somente uma pessoa precisa concluir ou todas as pessoas precisam concluir. Aplicar por ocorrência; em tarefa individual vale o próprio usuário. Contabilizar cada conclusão coletiva uma única vez, mesmo com sincronização repetida.
+- Horários: dia todo, um intervalo início/término ou múltiplos intervalos adicionáveis/removíveis no mesmo dia, sem limite fixo de dois ou três. Exemplo: levar cachorros para passear diariamente às 07:00–07:30, 12:00–12:30 e 17:30–18:00. Uma tarefa principal, vários blocos na agenda; validar horários, sobreposições e duração. Preservar histórico por ocorrência e intervalo, notificações de início/término e tempo planejado/real. Proposta a validar: conclusão separada por intervalo, todos os intervalos necessários para concluir o dia, distribuição de intervalos entre participantes; Modo Execução por intervalo sem desbloqueio automático por horário. Definir explicitamente interação entre critério de participantes e intervalos antes de implementar.
+
+### Critérios de execução e aceite
+
+Implementar em incrementos reais, com migrações retrocompatíveis, testes unitários e instrumentados, compilação APK e regressões via GitHub Actions por evento push. Verificar recuperação persistente, importação de backups v1/v2 e interrupção real entre lojas; não repetir correções já comprovadas. Testar limites de recorrência, datas de fim de mês/ano, múltiplos horários, conclusão concorrente, permissões revogadas, reinício e funcionamento offline. Preservar assinatura e não expor chaves. Distinguir build, emulador e aparelho físico. Registrar links reais de commits, jobs e artefatos. Após as quatro prioridades e configurações universais, retomar os 15 concorrentes na ordem revisada (Microsoft To Do em foco, TickTick 14º, Todoist 15º). Nenhuma integração com Google Agenda. Não publicar em lojas sem autorização.
